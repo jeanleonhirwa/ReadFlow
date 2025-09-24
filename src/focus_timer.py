@@ -10,8 +10,9 @@ from datetime import datetime, timedelta
 try:
     from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QPushButton, 
                                    QLabel, QProgressBar, QDialog, QFrame)
-    from PySide6.QtCore import Qt, QTimer, pyqtSignal, QPropertyAnimation, QEasingCurve
+    from PySide6.QtCore import Qt, QTimer, Signal, QPropertyAnimation, QEasingCurve
     from PySide6.QtGui import QFont, QPalette
+    pyqtSignal = Signal  # Alias for compatibility
 except ImportError:
     from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QPushButton, 
                                  QLabel, QProgressBar, QDialog, QFrame)
