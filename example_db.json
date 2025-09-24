@@ -1,0 +1,76 @@
+{
+  "books": {
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567890": {
+      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "file_name": "Deep_Work_by_Cal_Newport.pdf",
+      "stored_path": "/home/user/.readflow/books/a1b2c3d4-e5f6-7890-abcd-ef1234567890.pdf",
+      "thumbnail_path": "/home/user/.readflow/books/a1b2c3d4-e5f6-7890-abcd-ef1234567890.png",
+      "title": "Deep Work: Rules for Focused Success in a Distracted World",
+      "author": "Cal Newport",
+      "pages": 296,
+      "current_page": 47,
+      "added_at": "2025-09-24T12:34:56Z",
+      "last_read_at": "2025-09-24T19:45:30Z",
+      "total_read_seconds": 7200,
+      "xp": 120,
+      "streak_days": 5,
+      "why": "I want to learn how to focus better and be more productive in my work. This book will help me develop deep work habits and eliminate distractions.",
+      "highlights": [
+        {
+          "id": "h1a2b3c4-d5e6-f789-0abc-def123456789",
+          "page": 23,
+          "text": "Human beings, it seems, are at their best when immersed deeply in something challenging.",
+          "created_at": "2025-09-24T14:22:15Z"
+        },
+        {
+          "id": "h2b3c4d5-e6f7-8901-2345-6789abcdef01",
+          "page": 35,
+          "text": "The ability to perform deep work is becoming increasingly rare at exactly the same time it is becoming increasingly valuable in our economy.",
+          "created_at": "2025-09-24T15:18:42Z"
+        },
+        {
+          "id": "h3c4d5e6-f789-0123-4567-89abcdef0123",
+          "page": 41,
+          "text": "Deep work is not just economically advantageous, but also a source of meaning and satisfaction.",
+          "created_at": "2025-09-24T16:05:33Z"
+        }
+      ],
+      "notes": [
+        {
+          "id": "n1d2e3f4-g5h6-i789-j012-k345l6789012",
+          "text": "The concept of 'attention residue' is fascinating - when you switch tasks, part of your attention remains stuck on the previous task. This explains why multitasking is so ineffective.",
+          "created_at": "2025-09-24T14:45:20Z"
+        },
+        {
+          "id": "n2e3f4g5-h6i7-j890-k123-l456m7890123",
+          "text": "Newport's four rules: 1) Work deeply, 2) Embrace boredom, 3) Quit social media, 4) Drain the shallows. Need to implement these systematically.",
+          "created_at": "2025-09-24T17:30:15Z"
+        }
+      ]
+    },
+    "b2c3d4e5-f6g7-8901-bcde-f23456789012": {
+      "id": "b2c3d4e5-f6g7-8901-bcde-f23456789012",
+      "file_name": "Atomic_Habits_James_Clear.pdf",
+      "stored_path": "/home/user/.readflow/books/b2c3d4e5-f6g7-8901-bcde-f23456789012.pdf",
+      "thumbnail_path": "/home/user/.readflow/books/b2c3d4e5-f6g7-8901-bcde-f23456789012.png",
+      "title": "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones",
+      "author": "James Clear",
+      "pages": 320,
+      "current_page": 1,
+      "added_at": "2025-09-24T18:20:30Z",
+      "last_read_at": "2025-09-24T18:20:30Z",
+      "total_read_seconds": 0,
+      "xp": 0,
+      "streak_days": 0,
+      "why": "I want to build better daily habits and break some bad ones. This book seems to have a practical system I can apply immediately.",
+      "highlights": [],
+      "notes": []
+    }
+  },
+  "settings": {
+    "focus_minutes": 25,
+    "break_minutes": 5,
+    "avg_seconds_per_page": 45,
+    "last_opened_book": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+  }
+}
