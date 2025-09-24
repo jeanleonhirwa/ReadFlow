@@ -14,8 +14,9 @@ try:
                                    QFileDialog, QMessageBox, QProgressBar, QDialog,
                                    QTextEdit, QLineEdit, QSplitter, QFrame, QScrollArea,
                                    QGridLayout, QSizePolicy)
-    from PySide6.QtCore import Qt, QThread, pyqtSignal, QTimer, QSize
+    from PySide6.QtCore import Qt, QThread, Signal, QTimer, QSize
     from PySide6.QtGui import QPixmap, QFont, QDragEnterEvent, QDropEvent, QAction, QKeySequence
+    pyqtSignal = Signal  # Alias for compatibility
 except ImportError:
     from PyQt6.QtWidgets import (QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, 
                                  QPushButton, QLabel, QListWidget, QListWidgetItem,
