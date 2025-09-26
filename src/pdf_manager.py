@@ -77,14 +77,14 @@ class PDFManager:
             
             # Create transformation matrix with quality settings
             if quality_level == "ultra":
-                # Ultra quality: 5.0x base resolution (360 DPI)
-                base_dpi = 5.0
+                # Ultra quality: 3.0x base resolution (216 DPI) - more manageable
+                base_dpi = 3.0
             elif quality_level == "high":
-                # High quality: 3.5x base resolution (252 DPI)
-                base_dpi = 3.5
+                # High quality: 2.5x base resolution (180 DPI)
+                base_dpi = 2.5
             else:
-                # Standard quality: 2.0x base resolution (144 DPI)
-                base_dpi = 2.0
+                # Standard quality: 1.5x base resolution (108 DPI)
+                base_dpi = 1.5
             
             final_zoom = base_dpi * zoom
             mat = fitz.Matrix(final_zoom, final_zoom)
@@ -106,7 +106,11 @@ class PDFManager:
             return png_data
             
         except Exception as e:
-            print(f"ReadFlow: Error rendering page {page_num}: {e}")
+            print(f"ReadFlow: Error rendering page {page_num} at {quality_level} quality: {e}")
+            # Try fallback with standard quality
+            if quality_level != "standard":
+                print(f"ReadFlow: Attempting fallback to standard quality for page {page_num}")
+                return self.render_page(page_num, zoom, "standard")
             return None
     
     def get_page_text(self, page_num: int) -> str:

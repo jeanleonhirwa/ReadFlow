@@ -467,7 +467,7 @@ class ReaderWindow(QMainWindow):
         
         # Update button text and tooltip
         quality_labels = {"ultra": "UQ", "high": "HQ", "standard": "SQ"}
-        quality_names = {"ultra": "Ultra Quality (360 DPI)", "high": "High Quality (252 DPI)", "standard": "Standard Quality (144 DPI)"}
+        quality_names = {"ultra": "Ultra Quality (216 DPI)", "high": "High Quality (180 DPI)", "standard": "Standard Quality (108 DPI)"}
         
         self.quality_button.setText(f"🔍 {quality_labels[self.quality_level]}")
         self.quality_button.setToolTip(f"Current: {quality_names[self.quality_level]}\nClick to cycle quality")
