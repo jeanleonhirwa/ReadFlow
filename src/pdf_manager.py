@@ -60,8 +60,14 @@ class PDFManager:
         
         return title, author
     
-    def render_page(self, page_num: int, zoom: float = 1.0) -> Optional[bytes]:
-        """Render a page as PNG image bytes."""
+    def render_page(self, page_num: int, zoom: float = 1.0, quality_level: str = "high") -> Optional[bytes]:
+        """Render a page as PNG image bytes with configurable quality.
+        
+        Args:
+            page_num: Page number (1-indexed)
+            zoom: Zoom level multiplier
+            quality_level: 'ultra', 'high', or 'standard'
+        """
         if not self.current_doc or page_num < 1 or page_num > self.current_doc.page_count:
             return None
         
@@ -69,11 +75,29 @@ class PDFManager:
             # Get page (0-indexed)
             page = self.current_doc[page_num - 1]
             
-            # Create transformation matrix for zoom
-            mat = fitz.Matrix(zoom, zoom)
+            # Create transformation matrix with quality settings
+            if quality_level == "ultra":
+                # Ultra quality: 5.0x base resolution (360 DPI)
+                base_dpi = 5.0
+            elif quality_level == "high":
+                # High quality: 3.5x base resolution (252 DPI)
+                base_dpi = 3.5
+            else:
+                # Standard quality: 2.0x base resolution (144 DPI)
+                base_dpi = 2.0
             
-            # Render page to pixmap
-            pix = page.get_pixmap(matrix=mat)
+            final_zoom = base_dpi * zoom
+            mat = fitz.Matrix(final_zoom, final_zoom)
+            
+            # Render page to pixmap with ultra-high quality settings
+            pix = page.get_pixmap(
+                matrix=mat,
+                alpha=False,  # No transparency for better performance
+                annots=True,  # Include annotations and forms
+                clip=None,    # Render full page
+                colorspace=fitz.csRGB,  # Ensure RGB colorspace
+                textpage=None  # Don't create text page for better performance
+            )
             
             # Convert to PNG bytes
             png_data = pix.tobytes("png")
@@ -105,8 +129,13 @@ class PDFManager:
         try:
             # Render first page at higher resolution for better quality
             page = self.current_doc[0]
-            mat = fitz.Matrix(2.0, 2.0)  # 2x zoom for better quality
-            pix = page.get_pixmap(matrix=mat)
+            mat = fitz.Matrix(3.0, 3.0)  # 3x zoom for crisp thumbnails
+            pix = page.get_pixmap(
+                matrix=mat,
+                alpha=False,  # No transparency
+                annots=True,  # Include annotations
+                clip=None     # Full page
+            )
             
             # Convert to PIL Image
             img_data = pix.tobytes("png")

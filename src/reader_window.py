@@ -153,6 +153,7 @@ class ReaderWindow(QMainWindow):
         self.pdf_manager = PDFManager()
         self.current_page = book_data["current_page"]
         self.zoom_level = 1.5  # Start with 150% zoom for better readability
+        self.quality_level = "ultra"  # Start with ultra quality rendering
         self.is_fullscreen = False
         self.session_start_time = None
         self.total_session_seconds = 0
@@ -324,6 +325,12 @@ class ReaderWindow(QMainWindow):
         fullscreen_button.clicked.connect(self.toggle_fullscreen)
         layout.addWidget(fullscreen_button)
         
+        # Quality cycle button
+        self.quality_button = QPushButton("🔍 UQ")
+        self.quality_button.setToolTip("Cycle Quality: Ultra → High → Standard")
+        self.quality_button.clicked.connect(self.cycle_quality)
+        layout.addWidget(self.quality_button)
+        
         # Export highlights
         export_button = QPushButton("📤 Export")
         export_button.clicked.connect(self.export_highlights)
@@ -361,7 +368,7 @@ class ReaderWindow(QMainWindow):
     
     def load_current_page(self):
         """Load and display the current page."""
-        page_data = self.pdf_manager.render_page(self.current_page, self.zoom_level)
+        page_data = self.pdf_manager.render_page(self.current_page, self.zoom_level, quality_level=self.quality_level)
         if page_data:
             pixmap = QPixmap()
             pixmap.loadFromData(page_data)
@@ -373,13 +380,15 @@ class ReaderWindow(QMainWindow):
             
             # Only scale down if the image is larger than available space
             if pixmap.width() > available_width or pixmap.height() > available_height:
+                # Use the highest quality scaling available
                 scaled_pixmap = pixmap.scaled(
                     available_width, available_height,
                     Qt.AspectRatioMode.KeepAspectRatio,
-                    Qt.TransformationMode.SmoothTransformation
+                    Qt.TransformationMode.SmoothTransformation  # Best quality scaling
                 )
                 self.page_label.setPixmap(scaled_pixmap)
             else:
+                # For ultra quality, ensure we're not scaling unnecessarily
                 self.page_label.setPixmap(pixmap)
             
             # Resize label to fit content
@@ -450,6 +459,24 @@ class ReaderWindow(QMainWindow):
             self.exit_fullscreen()
         else:
             self.enter_fullscreen()
+    
+    def cycle_quality(self):
+        """Cycle through quality levels: Ultra → High → Standard → Ultra."""
+        quality_cycle = {"ultra": "high", "high": "standard", "standard": "ultra"}
+        self.quality_level = quality_cycle[self.quality_level]
+        
+        # Update button text and tooltip
+        quality_labels = {"ultra": "UQ", "high": "HQ", "standard": "SQ"}
+        quality_names = {"ultra": "Ultra Quality (360 DPI)", "high": "High Quality (252 DPI)", "standard": "Standard Quality (144 DPI)"}
+        
+        self.quality_button.setText(f"🔍 {quality_labels[self.quality_level]}")
+        self.quality_button.setToolTip(f"Current: {quality_names[self.quality_level]}\nClick to cycle quality")
+        
+        # Reload current page with new quality setting
+        self.load_current_page()
+        
+        # Show status message
+        self.statusBar().showMessage(f"Switched to {quality_names[self.quality_level]}", 3000)
     
     def enter_fullscreen(self):
         """Enter fullscreen mode."""
