@@ -152,7 +152,7 @@ class ReaderWindow(QMainWindow):
         self.db_manager = db_manager
         self.pdf_manager = PDFManager()
         self.current_page = book_data["current_page"]
-        self.zoom_level = 1.0
+        self.zoom_level = 1.5  # Start with 150% zoom for better readability
         self.is_fullscreen = False
         self.session_start_time = None
         self.total_session_seconds = 0
@@ -164,8 +164,8 @@ class ReaderWindow(QMainWindow):
         self.focus_timer = None
         
         self.setWindowTitle(f"ReadFlow - {book_data['title']}")
-        self.setMinimumSize(800, 600)
-        self.resize(1200, 800)
+        self.setMinimumSize(1000, 700)
+        self.resize(1400, 900)  # Larger default size for better page visibility
         
         # Load PDF
         pdf_path = Path(book_data["stored_path"])
@@ -206,7 +206,8 @@ class ReaderWindow(QMainWindow):
         
         self.page_label = QLabel()
         self.page_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.page_label.setStyleSheet("background-color: white; border: 1px solid #ccc; margin: 20px;")
+        self.page_label.setStyleSheet("background-color: white; border: 1px solid #ccc; margin: 10px;")
+        self.page_label.setMinimumSize(600, 800)  # Minimum size for better visibility
         self.scroll_area.setWidget(self.page_label)
         
         content_layout.addWidget(self.scroll_area, 1)
@@ -348,7 +349,25 @@ class ReaderWindow(QMainWindow):
         if page_data:
             pixmap = QPixmap()
             pixmap.loadFromData(page_data)
-            self.page_label.setPixmap(pixmap)
+            
+            # Scale pixmap to fit better in the scroll area while maintaining aspect ratio
+            scroll_size = self.scroll_area.size()
+            available_width = scroll_size.width() - 40  # Account for margins and scrollbars
+            available_height = scroll_size.height() - 40
+            
+            # Only scale down if the image is larger than available space
+            if pixmap.width() > available_width or pixmap.height() > available_height:
+                scaled_pixmap = pixmap.scaled(
+                    available_width, available_height,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation
+                )
+                self.page_label.setPixmap(scaled_pixmap)
+            else:
+                self.page_label.setPixmap(pixmap)
+            
+            # Resize label to fit content
+            self.page_label.adjustSize()
             
             # Update page text if panel is visible
             if self.page_text_panel.isVisible():
@@ -495,6 +514,13 @@ class ReaderWindow(QMainWindow):
             "current_page": self.current_page,
             "last_read_at": datetime.now().isoformat()
         })
+    
+    def resizeEvent(self, event):
+        """Handle window resize to adjust page display."""
+        super().resizeEvent(event)
+        # Reload current page to adjust to new window size
+        if hasattr(self, 'page_label') and self.page_label:
+            QTimer.singleShot(100, self.load_current_page)  # Small delay to ensure resize is complete
     
     def closeEvent(self, event):
         """Handle window close."""
