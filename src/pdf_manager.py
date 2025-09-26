@@ -89,14 +89,12 @@ class PDFManager:
             final_zoom = base_dpi * zoom
             mat = fitz.Matrix(final_zoom, final_zoom)
             
-            # Render page to pixmap with ultra-high quality settings
+            # Render page to pixmap with high quality settings
             pix = page.get_pixmap(
                 matrix=mat,
                 alpha=False,  # No transparency for better performance
                 annots=True,  # Include annotations and forms
-                clip=None,    # Render full page
-                colorspace=fitz.csRGB,  # Ensure RGB colorspace
-                textpage=None  # Don't create text page for better performance
+                colorspace=fitz.csRGB  # Ensure RGB colorspace
             )
             
             # Convert to PNG bytes
