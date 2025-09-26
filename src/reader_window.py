@@ -234,7 +234,7 @@ class ReaderWindow(QMainWindow):
         self.toolbar.setFrameStyle(QFrame.Shape.StyledPanel)
         self.toolbar.setStyleSheet("""
             QFrame {
-                background-color: rgba(255, 255, 255, 0.9);
+                background-color: rgba(255, 255, 255, 0.95);
                 border-bottom: 1px solid #ccc;
             }
             QPushButton {
@@ -243,9 +243,27 @@ class ReaderWindow(QMainWindow):
                 border: 1px solid #ccc;
                 border-radius: 4px;
                 background-color: white;
+                color: #333333;  /* Dark text for good contrast */
+                font-weight: 500;
             }
             QPushButton:hover {
                 background-color: #e6f3ff;
+                color: #1a1a1a;  /* Darker text on hover */
+                border-color: #4a90e2;
+            }
+            QPushButton:pressed {
+                background-color: #d0e7ff;
+                color: #000000;
+            }
+            QLabel {
+                color: #333333;  /* Dark text for labels */
+            }
+            QSpinBox {
+                background-color: white;
+                color: #333333;
+                border: 1px solid #ccc;
+                border-radius: 3px;
+                padding: 4px;
             }
         """)
         
