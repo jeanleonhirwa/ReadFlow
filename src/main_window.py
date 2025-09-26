@@ -133,9 +133,10 @@ class WhyDialog(QDialog):
 class BookWidget(QFrame):
     """Widget to display a single book in the library."""
     
-    def __init__(self, book_data: dict, parent=None):
+    def __init__(self, book_data: dict, main_window, parent=None):
         super().__init__(parent)
         self.book_data = book_data
+        self.main_window = main_window  # Reference to main window
         self.setFrameStyle(QFrame.Shape.Box)
         self.setFixedSize(120, 180)
         self.setStyleSheet("""
@@ -194,8 +195,8 @@ class BookWidget(QFrame):
     
     def mouseDoubleClickEvent(self, event):
         """Handle double click to open book."""
-        if hasattr(self.parent(), 'open_book'):
-            self.parent().open_book(self.book_data["id"])
+        if self.main_window:
+            self.main_window.open_book(self.book_data["id"])
 
 
 class MainWindow(QMainWindow):
@@ -361,7 +362,7 @@ class MainWindow(QMainWindow):
             self.books_list.addItem(item)
             
             # Add to grid view
-            book_widget = BookWidget(book_data, self.details_widget)
+            book_widget = BookWidget(book_data, self, self.details_widget)
             row = len(books) // 4
             col = len(books) % 4
             self.details_layout.addWidget(book_widget, row, col)
@@ -376,7 +377,8 @@ class MainWindow(QMainWindow):
         # Enable Read Now button if there are books
         settings = self.db_manager.get_settings()
         last_book_id = settings.get('last_opened_book', '')
-        self.read_now_button.setEnabled(bool(books) and last_book_id in books)
+        # Enable if there are books (either last book exists or just any book)
+        self.read_now_button.setEnabled(bool(books))
     
     def filter_books(self, text: str):
         """Filter books based on search text."""
@@ -472,14 +474,24 @@ class MainWindow(QMainWindow):
         self.db_manager.update_settings({"last_opened_book": book_id})
     
     def read_now(self):
-        """Open the last read book."""
+        """Open the last read book or first available book."""
         settings = self.db_manager.get_settings()
         last_book_id = settings.get('last_opened_book', '')
         
+        # Try to open last book first
         if last_book_id:
-            self.open_book(last_book_id)
+            book = self.db_manager.get_book(last_book_id)
+            if book:
+                self.open_book(last_book_id)
+                return
+        
+        # If no last book or it doesn't exist, open first available book
+        books = self.db_manager.get_all_books()
+        if books:
+            first_book_id = next(iter(books.keys()))
+            self.open_book(first_book_id)
         else:
-            QMessageBox.information(self, "No Book", "No book has been opened yet. Add a book first!")
+            QMessageBox.information(self, "No Book", "No books in library. Add a book first!")
     
     def dragEnterEvent(self, event: QDragEnterEvent):
         """Handle drag enter events."""
