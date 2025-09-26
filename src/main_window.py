@@ -141,13 +141,13 @@ class BookWidget(QFrame):
         self.setFixedSize(120, 180)
         self.setStyleSheet("""
             BookWidget {
-                border: 1px solid #ccc;
+                border: 1px solid palette(mid);
                 border-radius: 5px;
-                background-color: white;
+                background-color: palette(base);
             }
             BookWidget:hover {
                 border: 2px solid #4a90e2;
-                background-color: #f0f8ff;
+                background-color: palette(alternate-base);
             }
         """)
         
@@ -169,7 +169,7 @@ class BookWidget(QFrame):
             self.thumbnail_label.setPixmap(scaled_pixmap)
         else:
             self.thumbnail_label.setText("No\nThumbnail")
-            self.thumbnail_label.setStyleSheet("border: 1px solid #ddd; color: #999;")
+            self.thumbnail_label.setStyleSheet("border: 1px solid palette(mid); color: palette(dark); background-color: palette(alternate-base);")
         
         layout.addWidget(self.thumbnail_label)
         
@@ -188,7 +188,7 @@ class BookWidget(QFrame):
         progress = int((book_data["current_page"] / max(book_data["pages"], 1)) * 100)
         progress_label = QLabel(f"{progress}%")
         progress_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        progress_label.setStyleSheet("font-size: 9px; color: #666;")
+        progress_label.setStyleSheet("font-size: 9px; color: palette(dark);")
         layout.addWidget(progress_label)
         
         self.setLayout(layout)
@@ -225,6 +225,30 @@ class MainWindow(QMainWindow):
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
         
+        # Set minimal styling that respects system theme
+        self.setStyleSheet("""
+            QLineEdit {
+                border: 1px solid palette(mid);
+                border-radius: 4px;
+                padding: 6px;
+            }
+            QListWidget {
+                border: 1px solid palette(mid);
+                border-radius: 4px;
+            }
+            QListWidget::item {
+                padding: 8px;
+                border-bottom: 1px solid palette(midlight);
+            }
+            QListWidget::item:selected {
+                background-color: palette(highlight);
+                color: palette(highlighted-text);
+            }
+            QListWidget::item:hover {
+                background-color: palette(alternate-base);
+            }
+        """)
+        
         # Main layout
         main_layout = QHBoxLayout(central_widget)
         
@@ -252,7 +276,7 @@ class MainWindow(QMainWindow):
         
         # XP and streak display
         self.stats_label = QLabel("XP: 0 | Streak: 0 days")
-        self.stats_label.setStyleSheet("padding: 10px; background-color: #f0f0f0; border-radius: 5px;")
+        self.stats_label.setStyleSheet("padding: 10px; background-color: palette(alternate-base); border-radius: 5px; font-weight: 500;")
         left_layout.addWidget(self.stats_label)
         
         main_layout.addWidget(left_panel)
